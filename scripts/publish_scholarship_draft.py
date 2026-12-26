@@ -33,8 +33,8 @@ def validate(draft, today):
             raise ValueError(f"Complete listing.{key} from the official source")
     if not isinstance(entry.get("level"), list) or not entry["level"] or any(level not in SCHOLARSHIP_LEVELS for level in entry["level"]):
         raise ValueError("Choose valid scholarship levels")
-    if entry["status"] not in {"open", "upcoming"} or date.fromisoformat(entry["deadline"]) <= today:
-        raise ValueError("Require open/upcoming status and a future confirmed deadline")
+    if entry["status"] not in {"open", "upcoming", "closing"} or date.fromisoformat(entry["deadline"]) <= today:
+        raise ValueError("Require open/upcoming/closing status and a future confirmed deadline")
     official = urlparse(entry["official_url"])
     if official.scheme != "https" or not official.hostname or official.username or official.password:
         raise ValueError("Require an official HTTPS URL")

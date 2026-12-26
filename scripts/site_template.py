@@ -111,6 +111,12 @@ FOOTER = """    <footer class="site-footer">
   </div>
 </footer>"""
 
+WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbERYgA9cDDbPpE5dA14"
+WHATSAPP_CHANNEL_BUTTON = (
+    '          <a class="btn secondary" href="' + WHATSAPP_CHANNEL_URL + '" '
+    'target="_blank" rel="noopener noreferrer">Follow scholarship alerts on WhatsApp</a>'
+)
+
 WHATSAPP_FLOAT = (
     '    <a class="whatsapp-float" href="https://wa.me/34604958276" '
     'aria-label="Chat with Jolsa Consulting on WhatsApp">WhatsApp</a>'
@@ -370,6 +376,7 @@ def render_scholarship_detail_page(s, body_html):
         <div class="button-row center">
           <a class="btn primary" href="scholarship.html">Get application support</a>
           <a class="btn secondary" href="scholarships.html">Browse more scholarships</a>
+{WHATSAPP_CHANNEL_BUTTON}
         </div>
       </section>
     </main>

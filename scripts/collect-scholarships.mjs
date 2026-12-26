@@ -260,7 +260,7 @@ export async function collect({root=ROOT, client=new Client(), now=new Date(), m
     await fs.writeFile(path.join(root,'automation','latest-report.json'),JSON.stringify(report,null,2)+'\n');
     await fs.writeFile(path.join(root,'automation','latest-report.md'),markdown);
   }
-  return {report,markdown,failed:!!report.errors.length && !report.drafts.length};
+  return {report,markdown,failed:!feed}; // Feed failure fails visibly; per-article source errors are warnings when the feed was read, so a no-new-opportunities week is a successful no-op.
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
