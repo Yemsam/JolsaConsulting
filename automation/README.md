@@ -102,14 +102,22 @@ posts for listings no longer open/closing are removed. The
 ## Link-preview banners (WhatsApp design card)
 
 WhatsApp builds the designed card that follows a shared link from the
-page's `og:image`. Each scholarship has its own 1200×630 banner at
-`img/scholarships/<slug>.png`, generated from `scholarships.json`:
+page's `og:image`. Each scholarship has its own 1200×630 **photo-led**
+banner at `img/scholarships/<slug>.png` — a real host-country/campus photo
+under a navy gradient text panel — generated from `scholarships.json`:
 
 ```sh
 pip install Pillow   # once
+python3 scripts/generate_preview_banners.py --fetch-photos  # get source photos
 python3 scripts/generate_preview_banners.py           # (re)create banners
 python3 scripts/generate_preview_banners.py --check   # verify 1200×630
 ```
+
+Source photos (Wikimedia Commons, free licenses only) download to
+`automation/banner-photos/<slug>.jpg` and are not committed; photographer
+and license for each are recorded in `automation/banner-credits.md`, and
+the download sources in `PHOTO_SOURCES` in the generator script. A listing
+with no photo falls back to the plain navy design.
 
 Run it after adding a listing or changing a deadline/funding/status, and
 commit the PNGs with the listing. Detail pages pick the banner up

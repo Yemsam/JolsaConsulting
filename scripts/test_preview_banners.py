@@ -50,6 +50,14 @@ class BannerFileTests(unittest.TestCase):
             self.assertIn(f'property="og:image" content="{url}"', page)
             self.assertIn(f'name="twitter:image" content="{url}"', page)
 
+    def test_photo_sources_and_credits_documented(self):
+        credits = (ROOT / "automation" / "banner-credits.md").read_text()
+        for s in listings():
+            self.assertIn(s["slug"], banners.PHOTO_SOURCES)
+            self.assertIn("commons.wikimedia.org", credits)
+        for slug in banners.PHOTO_SOURCES:
+            self.assertIn(slug.split("-")[0], credits.lower())
+
     def test_template_uses_banner_with_generic_fallback(self):
         s = listings()[0]
         self.assertTrue(

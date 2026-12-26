@@ -9,13 +9,22 @@ scholarship detail page points ``og:image`` at
 ``scholarships.json`` so every listing gets its own preview design instead
 of the generic site banner.
 
-Banners are drawn programmatically with Pillow so the text is exact.
-Design follows the site palette in ``css/styles.css`` (navy #071426 /
-#0d2138, gold #c9a24d, cream #fbf8f1) and its Inter + Playfair Display
-pairing; if those fonts are not installed locally, Liberation Sans/Serif
-(or DejaVu) are used as metric-compatible stand-ins.
+Banners are photo-led (Bright Scholarship / OpportunityDeck style): a real
+host-country/campus photo fills the card, with a navy gradient panel on the
+left carrying the exact text, drawn programmatically with Pillow so nothing
+is garbled. Design follows the site palette in ``css/styles.css`` (navy
+#071426 / #0d2138, gold #c9a24d, cream #fbf8f1) and its Inter + Playfair
+Display pairing; if those fonts are not installed locally, Liberation
+Sans/Serif (or DejaVu) are used as metric-compatible stand-ins.
 
-Run:  python3 scripts/generate_preview_banners.py [--check]
+Photos live in ``automation/banner-photos/<slug>.jpg`` and are NOT committed
+(binary); ``--fetch-photos`` downloads them from Wikimedia Commons using the
+documented sources in PHOTO_SOURCES below (see automation/banner-credits.md
+for photographer/license per photo). If a listing has no photo, the plain
+navy design is rendered instead, so the script never fails for a new listing.
+
+Run:  python3 scripts/generate_preview_banners.py [--fetch-photos] [--check]
+      --fetch-photos  download missing source photos from Wikimedia Commons
       --check  verify every listing has a 1200x630 banner; write nothing.
 
 Requires Pillow:  pip install Pillow
@@ -28,7 +37,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "img" / "scholarships"
+PHOTO_DIR = ROOT / "automation" / "banner-photos"
 WIDTH, HEIGHT = 1200, 630
+
+# Source photos (Wikimedia Commons; licenses/credits in
+# automation/banner-credits.md). "file" is the Commons file name, fetched via
+# Special:FilePath; "focal" is the (x, y) crop centre as fractions, chosen so
+# the landmark stays visible right of the navy text panel.
+PHOTO_SOURCES = {
+    "stipendium-hungaricum-scholarship-2027": {
+        "file": "Budapest_masimov_(2).jpg", "focal": (0.62, 0.42)},
+    "dartmouth-college-king-scholarship-in-united-states-2027-fully-funded": {
+        "file": "Dartmouth_College_campus_2007-06-23_Dartmouth_Hall_02.JPG",
+        "focal": (0.58, 0.42)},
+    "gates-cambridge-scholarship-2027": {
+        "file": "An_iconic_view_of_Cambridge_-_geograph.org.uk_-_4567857.jpg",
+        "focal": (0.55, 0.40)},
+    "chevening-scholarship-2027": {
+        "file": "Palace_of_Westminster_-_17_May_2026.jpg", "focal": (0.45, 0.38)},
+    "daad-scholarship-2027-germany-masters": {
+        "file": "Berlin-Brandenburg_Gate_overview.jpg", "focal": (0.55, 0.42)},
+}
 
 NAVY = (7, 20, 38)        # #071426
 NAVY_2 = (13, 33, 56)     # #0d2138
@@ -140,7 +169,105 @@ def _wrap(draw, text, font, max_width):
     return lines
 
 
+def _cover_crop(photo, focal):
+    """Resize/crop a photo to fill WIDTHxHEIGHT around the focal point."""
+    from PIL import Image
+
+    scale = max(WIDTH / photo.width, HEIGHT / photo.height)
+    resized = photo.resize(
+        (round(photo.width * scale), round(photo.height * scale)),
+        Image.LANCZOS)
+    cx, cy = focal[0] * resized.width, focal[1] * resized.height
+    left = min(max(int(cx - WIDTH / 2), 0), resized.width - WIDTH)
+    top = min(max(int(cy - HEIGHT / 2), 0), resized.height - HEIGHT)
+    return resized.crop((left, top, left + WIDTH, top + HEIGHT))
+
+
+def render_photo_banner(s, photo_path):
+    """Photo-led banner: full-bleed photo, navy gradient text panel left."""
+    from PIL import Image, ImageDraw, ImageEnhance
+
+    t = banner_text(s)
+    with Image.open(photo_path) as raw:
+        img = _cover_crop(raw.convert("RGB"),
+                          PHOTO_SOURCES.get(s["slug"], {}).get(
+                              "focal", (0.5, 0.5)))
+    if t["closed"]:
+        img = ImageEnhance.Color(img).enhance(0.55)
+    # Navy gradient panel: near-opaque at left, fading out by x=880, plus a
+    # soft bottom shade so the footer stays legible over the photo.
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    for x in range(980):
+        alpha = int(250 * (1 - (x / 980) ** 2.2))
+        od.line([(x, 0), (x, HEIGHT)], fill=NAVY + (alpha,))
+    for y in range(HEIGHT - 130, HEIGHT):
+        alpha = int(215 * (y - (HEIGHT - 130)) / 130)
+        od.line([(0, y), (WIDTH, y)], fill=NAVY + (alpha,))
+    # Backing panel behind the deadline block for legibility over bright
+    # photo areas (white buildings, pale sky, plaza).
+    od.rounded_rectangle([48, HEIGHT - 140, 820, HEIGHT - 26], radius=18,
+                         fill=NAVY + (208,))
+    img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 14, HEIGHT], fill=GOLD)
+
+    x, max_w = 72, 640
+    d.text((x, 54), "JOLSA  CONSULTING  ·  SCHOLARSHIPS",
+           font=_font("sans_bold", 25), fill=GOLD)
+    d.rectangle([x, 100, x + 96, 105], fill=GOLD)
+
+    y = 126
+    for line in _wrap(d, t["name"], _font("serif_bold", 66), max_w):
+        d.text((x, y), line, font=_font("serif_bold", 66), fill=CREAM)
+        y += 80
+    if t["subtitle"]:
+        d.text((x, y), t["subtitle"], font=_font("sans", 36), fill=MUTED)
+        y += 54
+
+    pill_y = max(y + 18, 348)
+    label = t["funding"].upper()
+    f_pill = _font("sans_bold", 29)
+    pill_w = int(d.textlength(label, font=f_pill)) + 46
+    d.rounded_rectangle([x, pill_y, x + pill_w, pill_y + 54],
+                        radius=27, fill=CLOSED_RED if t["closed"] else GOLD)
+    d.text((x + 23, pill_y + 10), label, font=f_pill, fill=CREAM if t["closed"] else NAVY)
+
+    d.text((x, pill_y + 74), f"{t['country']}   ·   {t['level']}",
+           font=_font("sans", 34), fill=CREAM)
+    d.text((x, HEIGHT - 122), t["deadline_line"],
+           font=_font("sans_bold", 35),
+           fill=(240, 150, 138) if t["closed"] else GOLD)
+    note = t["deadline_note"]
+    if note and not t["deadline_line"].startswith("Some courses"):
+        d.text((x, HEIGHT - 76), note, font=_font("sans", 29), fill=MUTED)
+    footer = "jolsaconsulting.com"
+    f_foot = _font("sans_bold", 29)
+    d.text((WIDTH - 48 - d.textlength(footer, font=f_foot), HEIGHT - 66),
+           footer, font=f_foot, fill=CREAM)
+
+    if t["closed"]:
+        stamp = Image.new("RGBA", (300, 92), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(stamp)
+        sd.rounded_rectangle([4, 4, 296, 88], radius=14,
+                             outline=(240, 150, 138, 255), width=6)
+        f_stamp = _font("sans_bold", 52)
+        sd.text(((300 - sd.textlength("CLOSED", font=f_stamp)) / 2, 16),
+                "CLOSED", font=f_stamp, fill=(240, 150, 138, 255))
+        img.paste(stamp.rotate(10, expand=True, resample=Image.BICUBIC),
+                  (WIDTH - 360, 44), stamp.rotate(10, expand=True,
+                                                  resample=Image.BICUBIC))
+    return img
+
+
 def render_banner(s):
+    photo = PHOTO_DIR / f"{s['slug']}.jpg"
+    if photo.exists():
+        return render_photo_banner(s, photo)
+    return render_navy_banner(s)
+
+
+def render_navy_banner(s):
     from PIL import Image, ImageDraw
 
     t = banner_text(s)
@@ -196,6 +323,26 @@ def render_banner(s):
     return img
 
 
+def fetch_photos(listings):
+    """Download missing source photos from Wikimedia Commons (1600px)."""
+    import urllib.parse
+    import urllib.request
+
+    PHOTO_DIR.mkdir(parents=True, exist_ok=True)
+    for s in listings:
+        src = PHOTO_SOURCES.get(s["slug"])
+        dest = PHOTO_DIR / f"{s['slug']}.jpg"
+        if not src or dest.exists():
+            continue
+        url = ("https://commons.wikimedia.org/wiki/Special:FilePath/"
+               + urllib.parse.quote(src["file"]) + "?width=1600")
+        req = urllib.request.Request(
+            url, headers={"User-Agent": "JolsaConsulting banner generator"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            dest.write_bytes(resp.read())
+        print(f"fetched {dest.relative_to(ROOT)}")
+
+
 def load_listings():
     data = json.loads((ROOT / "scholarships.json").read_text())
     return data["scholarships"]
@@ -205,6 +352,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true",
                     help="verify banners exist at 1200x630; write nothing")
+    ap.add_argument("--fetch-photos", action="store_true",
+                    help="download missing source photos from Wikimedia Commons")
     args = ap.parse_args(argv)
 
     try:
@@ -214,6 +363,8 @@ def main(argv=None):
         return 2
 
     listings = load_listings()
+    if args.fetch_photos and not args.check:
+        fetch_photos(listings)
     problems = []
     for s in listings:
         path = OUT_DIR / f"{s['slug']}.png"
@@ -226,7 +377,9 @@ def main(argv=None):
                     problems.append(f"{path.name}: {im.size}, want {(WIDTH, HEIGHT)}")
             continue
         OUT_DIR.mkdir(parents=True, exist_ok=True)
-        render_banner(s).save(path, "PNG", optimize=True)
+        # Quantize: photo PNGs are ~1 MB unquantized; 192 colours keeps the
+        # card crisp at preview size while staying WhatsApp-friendly.
+        render_banner(s).quantize(colors=192).save(path, "PNG", optimize=True)
         print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
 
     if problems:
