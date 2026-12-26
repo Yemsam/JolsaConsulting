@@ -99,6 +99,27 @@ host, level, eligible countries, deadline, summary, listing URL) plus
 posts for listings no longer open/closing are removed. The
 `automation/whatsapp/` directory is fully managed by this script.
 
+## Link-preview banners (WhatsApp design card)
+
+WhatsApp builds the designed card that follows a shared link from the
+page's `og:image`. Each scholarship has its own 1200×630 banner at
+`img/scholarships/<slug>.png`, generated from `scholarships.json`:
+
+```sh
+pip install Pillow   # once
+python3 scripts/generate_preview_banners.py           # (re)create banners
+python3 scripts/generate_preview_banners.py --check   # verify 1200×630
+```
+
+Run it after adding a listing or changing a deadline/funding/status, and
+commit the PNGs with the listing. Detail pages pick the banner up
+automatically (`scholarship_og_image` in `scripts/site_template.py`) and
+fall back to the generic site banner when no per-scholarship PNG exists.
+Closed listings are marked CLOSED on their banner. Note WhatsApp may cache
+the old preview for links already shared; newly shared links get the new
+design.
+
+
 ## Status expiry
 
 `python3 scripts/expire_scholarships.py [--dry-run]` flips listings past
