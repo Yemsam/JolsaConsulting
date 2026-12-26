@@ -2,6 +2,29 @@
   "$comment": "Source of truth for the Scholarships hub. scripts/build_scholarships_index.py reads this to regenerate scholarships.html's card grid and sitemap.xml's scholarship-page entries — do not hand-edit scholarships.html's card list directly, edit this file instead and re-run the build script (or push, which triggers it automatically). New entries are added automatically by scripts/generate_scholarship_post.py, which only ever adds scholarships it can cite from an official source — human review happens via the GitHub PR it opens before anything is merged to main. Every entry here must have a matching scholarship-<slug>.html detail page.",
   "scholarships": [
     {
+      "slug": "stipendium-hungaricum-scholarship-2027",
+      "title": "Stipendium Hungaricum Scholarship 2027/2028 (Hungary, Bachelor's, Master's & PhD)",
+      "level": [
+        "Undergraduate",
+        "Masters",
+        "PhD"
+      ],
+      "country": "Hungary",
+      "funding_type": "Tuition + Stipend",
+      "deadline": "2027-01-15",
+      "date_posted": "2026-12-26",
+      "status": "closing",
+      "summary": "Hungary's government scholarship covers tuition, a monthly stipend, accommodation support and medical insurance. Nigerian applicants have TWO deadlines: nomination documents to the Department of Scholarship Awards by 28 December 2026, then the online application by 15 January 2027, 2:00 pm CET. Air ticket and feeding are not covered.",
+      "meta_description": "Stipendium Hungaricum 2027/2028 for Nigerians: tuition, stipend and accommodation support in Hungary. Nigerian documents due 28 December 2026; online deadline 15 January 2027.",
+      "official_url": "https://stipendiumhungaricum.hu/news/apply-for-the-2027-2028-stipendium-hungaricum-scholarship-programme/",
+      "funder": "Government of Hungary / Tempus Public Foundation",
+      "source": "manual",
+      "sources_cited": [
+        "https://stipendiumhungaricum.hu/news/apply-for-the-2027-2028-stipendium-hungaricum-scholarship-programme/",
+        "https://education.gov.ng/stipendium-hungaricum-scholarship-2027-2028"
+      ]
+    },
+    {
       "slug": "chevening-scholarship-2027",
       "title": "Chevening Scholarship 2027 (UK, Fully Funded Master's)",
       "level": [
@@ -11,7 +34,7 @@
       "funding_type": "Fully Funded",
       "deadline": "2026-10-06",
       "date_posted": "2026-08-27",
-      "status": "open",
+      "status": "closed",
       "summary": "The UK government's flagship global scholarship funds a one-year taught master's degree at any UK university, covering tuition, a monthly stipend, airfare, and visa costs.",
       "meta_description": "Chevening Scholarship 2027: fully funded UK master's degree for future leaders. Deadline 6 October 2026. Eligibility, benefits, and how to apply.",
       "official_url": "https://www.chevening.org/scholarships/application-timeline/",
@@ -27,11 +50,11 @@
       ],
       "country": "United Kingdom",
       "funding_type": "Fully Funded",
-      "deadline": "2026-12-08",
+      "deadline": "2027-01-06",
       "date_posted": "2026-08-27",
-      "status": "upcoming",
-      "summary": "A full-cost scholarship for outstanding applicants from outside the UK to pursue a full-time postgraduate degree at the University of Cambridge, covering tuition, maintenance, and more. Applications reopen in September 2026 for 2027/28 entry.",
-      "meta_description": "Gates Cambridge Scholarship 2027/28: fully funded PhD and master's study at Cambridge for non-UK citizens. Applications open September 2026, deadlines from 14 October 2026.",
+      "status": "closing",
+      "summary": "A full-cost scholarship for outstanding applicants from outside the UK to pursue a full-time postgraduate degree at the University of Cambridge, covering tuition, maintenance, and more. The main 8 December 2026 deadline has passed; some courses have a later 6 January 2027 deadline — check your course in Cambridge's Course Directory.",
+      "meta_description": "Gates Cambridge Scholarship 2027/28: fully funded PhD and master's study at Cambridge for non-UK citizens. Main deadline passed; some courses close 6 January 2027.",
       "official_url": "https://www.gatescambridge.org/apply/timeline/",
       "funder": "Bill & Melinda Gates Foundation / University of Cambridge",
       "source": "manual"
@@ -46,7 +69,7 @@
       "funding_type": "Fully Funded",
       "deadline": "2026-10-31",
       "date_posted": "2026-08-31",
-      "status": "open",
+      "status": "closed",
       "summary": "The DAAD Study Scholarship funds international graduates to pursue Master's degrees at German universities, covering monthly stipend, insurance, travel, and study allowance for 10-24 months starting October 2027.",
       "meta_description": "DAAD Study Scholarship 2027: Fully funded Master's in Germany with €992/month stipend, insurance, travel allowance. Deadline Oct-Nov 2026. Open to all disciplines.",
       "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
