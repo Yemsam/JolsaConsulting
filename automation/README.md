@@ -1,62 +1,122 @@
-# Weekly scholarship drafts
+# Scholarship automation — Africa-wide pipeline
 
-The Monday 08:00 UTC GitHub Action discovers opportunities **only through
-Scholarship Region's RSS feed**. It reads up to 20 matching articles and prepares
-up to five new review drafts. No AI service, API key, or package installation is
-required. Node.js 22 runs the collector; Python 3.11 runs the existing page tools.
+Jolsa targets **Africa broadly: any African country, not only Nigeria.**
+Every listing states who can apply in an `eligible_countries` field: a
+comma-separated list (`"Nigeria, Ghana, Kenya"`) when the provider names
+countries, or a broad accurate label (`"All African countries"`,
+`"International (including Africa)"`,
+`"Developing countries (including Africa)"`). It appears on the hub card
+(shortened if long), in full on the detail page, and in the WhatsApp post.
 
-## Run and check
+```text
+FIND          FILTER          VERIFY           PUBLISH          POST
+RSS sources → Africa-fit   →  human checks  →  merge PR      →  paste into
++ watchlist   score           official page    (site + hub)     WhatsApp Channel
+```
 
-Run `node scripts/collect-scholarships.mjs --dry-run` to check live sources without
-writing files, or omit `--dry-run` to create drafts. GitHub Actions also supports
-**Weekly scholarship listing draft → Run workflow**. Source failures appear in
-the Actions summary and downloadable report artifact. A run fails visibly
-only when the discovery feed itself cannot be read; per-article source
-errors are warnings, and a week with no new opportunities is a successful
-no-op that does not open an empty pull request.
+## Sources (`automation/sources.json`)
 
-The collector respects robots.txt, waits at least two seconds between requests
-to each host, limits downloads and redirects, and never bypasses blocked pages.
-Application/official links are candidates, not automatically trusted providers.
-When a Scholarship Region application link points to its ScholarsRegion version,
-the collector follows that intermediary to the provider; it is never used as an
-official source or as an independent discovery feed.
-PDFs, inaccessible pages, and uncertain details need manual research. Extracted
-date mentions are not automatically classified as application deadlines.
+- `type: "rss"` — discovery sites read automatically every Monday 08:00 UTC:
+  Scholarship Region, Opportunities for Africans, Opportunity Desk,
+  AfterSchoolAfrica, Scholars4Dev. One failing source is a warning in the
+  report; the run fails only if **every** source fails. Items are deduped
+  across sources by URL and title.
+- `type: "watchlist"` — official providers with no reliable RSS (Erasmus
+  Mundus, DAAD, Chevening, Commonwealth, Swedish Institute, MEXT, Fulbright,
+  Australia Awards, Manaaki NZ, VLIR-UOS, Mastercard Foundation, Stipendium
+  Hungaricum). Check these manually — or ask Buddy — around their usual
+  application windows and add verified listings by hand.
 
-## Review and publish
+Discovery sites are **never** official sources. No AI service, API key, or
+package installation is required: Node.js 22 runs the collector, Python 3.11
+the page tools. The collector respects robots.txt, waits at least two seconds
+between requests to each host, and never bypasses blocked pages.
 
-1. Open a new `automation/drafts/<id>.md` and its companion JSON in the PR.
-2. Confirm official provider identity, current application cycle, eligibility,
-   funding, and deadline. Check that applications are open or opening within
-   60 days and that the opportunity is not already listed.
-3. Complete `listing` using official information. Use levels supported by
-   `scripts/site_template.py`, a future `YYYY-MM-DD` deadline, and `open` or
-   `upcoming` status. Write original summary, meta description, and body HTML.
-   Do not copy Scholarship Region's article or fill gaps by guessing.
-4. Set `reviewed` to `true`, then run:
+## Africa-fit scoring
 
-   ```sh
-   python scripts/publish_scholarship_draft.py automation/drafts/<id>.json
-   ```
+Each candidate is scored before drafting (best scores fill the weekly batch
+of up to 5 drafts; up to 20 articles checked):
 
-5. Review and commit the generated detail page, scholarships.json, hub, and sitemap
-   to the PR. Merge the reviewed changes to publish through the normal deploy.
+| Signal | Points |
+|---|---|
+| African eligibility stated (named countries or all-Africa) | +40 |
+| Developing-country eligibility (includes Africa) | +30 |
+| International eligibility including Africa | +25 |
+| Fully funded | +20 |
+| Tuition covered / tuition + stipend | +12 |
+| Deadline candidate ≥ 14 days away | +15 |
+| Study level identified | +5 |
+| Partial funding only | −10 |
+| Small award (≤ $/€/£1,000, not fully funded) | −20 |
+| Deadline candidate already passed | −60 |
+| Eligibility restricted to a non-African country | −60 |
+
+A negative total is dropped (reason recorded in the report). Unknown
+eligibility is **not** invented: `eligible_countries` stays `null`, the draft
+is flagged, and the reviewer must confirm which African countries can apply.
+Extracted deadlines are candidates only, never asserted.
+
+## Drafts and verification
+
+Each draft (`automation/drafts/<id>.json` + `.md`) carries:
+`discovery_source`, `eligible_countries`, `deadline_candidate`,
+`africa_fit {score, reasons}`, `official_url` (best provider candidate),
+`last_verified: null`, `verification_status: "unverified"`, and a `listing`
+skeleton. Published entries in `scholarships.json` carry `official_url`,
+`last_verified`, and `verification_status`.
+
+## Review and publish (weekly human steps, ~10 minutes)
+
+1. Open the Monday PR; read `automation/latest-report.md`.
+2. For each draft worth publishing, confirm on the **provider's official
+   page**: provider identity, current cycle, eligible African countries,
+   funding, deadline. Applications open or opening within 60 days.
+3. Complete `listing` from official information, including
+   `eligible_countries` (comma-separated). Write original text; do not copy
+   the discovery article. Set `verification_status: "verified"`,
+   `last_verified` to today, and `reviewed: true`.
+4. Promote: `python scripts/publish_scholarship_draft.py automation/drafts/<id>.json`
+   (validator requires `reviewed=true`, an official HTTPS `official_url`
+   that is not a discovery site, a non-empty `eligible_countries`, and a
+   future deadline; past deadlines are blocked).
+5. Merge the PR — the listing, hub card and sitemap go live via GitHub Pages.
+6. Paste the ready-made post from `automation/whatsapp/<slug>.txt` into the
+   Jolsa Scholarships WhatsApp Channel
+   (https://whatsapp.com/channel/0029VbERYgA9cDDbPpE5dA14). WhatsApp has no
+   official Channel posting API, so this paste is the one manual step;
+   unofficial bots risk the number being banned.
+7. Friday: paste `automation/whatsapp/closing-soon.txt` as the roundup.
 
 JSON drafts remain as discovery history after merging, preventing repeat
-collection. Merging raw drafts alone does not publish a listing. Compare newer
-batches with still-unmerged batches before promotion; promotion also checks
-source and slug duplicates.
+collection. Merging raw drafts alone does not publish a listing.
 
-## Setup and limits
+## WhatsApp post generator
 
-Repository settings must allow Actions to create pull requests. The workflow
-declares contents and pull-request write permissions. No Anthropic secret is
-used. GitHub Actions usage remains subject to the account's allowances.
+`python3 scripts/generate_whatsapp_posts.py` writes one ready-to-paste post
+per open/closing listing to `automation/whatsapp/<slug>.txt` (title, funding,
+host, level, eligible countries, deadline, summary, listing URL) plus
+`closing-soon.txt` (deadlines within 14 days, soonest first). Idempotent;
+posts for listings no longer open/closing are removed. The
+`automation/whatsapp/` directory is fully managed by this script.
 
-This is a bounded feed check, not an archive crawl. The feed may hold fewer than
-a week's posts. Broader coverage can later use the same site's category feeds
-or archives. Article layout changes may require parser maintenance. Unknown
-provider layouts produce a source-linked research draft with fields left blank.
+## Status expiry
 
-Tests: `node --test scripts/collect-scholarships.test.mjs`.
+`python3 scripts/expire_scholarships.py [--dry-run]` flips listings past
+their deadline to `closed`, listings within 14 days of deadline to
+`closing`, updates detail-page status tags, and regenerates hub, sitemap and
+WhatsApp posts — so the site never advertises an expired scholarship as open.
+
+## Setup
+
+Repository settings must allow Actions to create pull requests. The one
+manual step Buddy cannot do (no `workflows` permission) is pasting the
+updated workflow YAML — exact files and links are in
+`automation/WORKFLOW-SETUP.md`. Until then, run the scripts manually or ask
+Buddy; collection itself already works with the existing Monday workflow.
+
+## Tests
+
+```sh
+node --test scripts/collect-scholarships.test.mjs
+python3 -m unittest discover -s scripts -p "test_*.py"
+```

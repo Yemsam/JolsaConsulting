@@ -102,3 +102,53 @@ test('feed failure is reported and does not masquerade as an empty successful ru
   const result = await collect({root,client:{async get() { throw new Error('HTTP 403'); }}});
   assert.equal(result.failed,true); assert.match(result.markdown,/HTTP 403/);
 });
+
+import {extractEligibleCountries,parseDeadlineCandidate,scoreOpportunity} from './collect-scholarships.mjs';
+test('eligible countries extraction is comma-separated and never invented', () => {
+  assert.equal(extractEligibleCountries('Eligible countries: Nigeria, Ghana and Kenya may apply.'), 'Nigeria, Ghana, Kenya');
+  assert.equal(extractEligibleCountries('Open to applicants from Ethiopia, Uganda, Tanzania.'), 'Ethiopia, Uganda, Tanzania');
+  assert.equal(extractEligibleCountries('A scholarship for African nationals to study in Europe.'), 'All African countries');
+  assert.equal(extractEligibleCountries('International students from all countries may apply.'), 'International (including Africa)');
+  assert.equal(extractEligibleCountries('Graduates from developing countries are eligible.'), 'Developing countries (including Africa)');
+  assert.equal(extractEligibleCountries('A generous award for talented students.'), null);
+  assert.equal(extractEligibleCountries('Study in Nigeria at a top university.'), null);
+});
+test('deadline candidate parsing requires deadline context', () => {
+  assert.equal(parseDeadlineCandidate('Application deadline: 15 January 2027.'), '2027-01-15');
+  assert.equal(parseDeadlineCandidate('Deadline: January 15, 2027'), '2027-01-15');
+  assert.equal(parseDeadlineCandidate('The programme starts 15 January 2027.'), null);
+});
+test('Africa-fit scoring rewards African fully-funded and drops expired/non-African', () => {
+  const now = new Date('2026-12-26T12:00:00Z');
+  const good = scoreOpportunity({title:'Fully Funded Masters Scholarship for African students',categories:['Masters Scholarships'],description:'Deadline: 15 February 2027'}, now);
+  assert.ok(good.score >= 60, JSON.stringify(good));
+  assert.equal(good.eligible_countries, 'All African countries');
+  const expired = scoreOpportunity({title:'Masters Scholarship',categories:[],description:'Deadline: 1 November 2026'}, now);
+  assert.ok(expired.score < 0);
+  const nonAfrican = scoreOpportunity({title:'Scholarship for Indian students only',categories:[],description:'Partial funding of $500.'}, now);
+  assert.ok(nonAfrican.score < 0, JSON.stringify(nonAfrican));
+  const unknown = scoreOpportunity({title:'2027 Example Scholarship',categories:['Masters Scholarships'],description:''}, now);
+  assert.equal(unknown.eligible_countries, null);
+  assert.ok(unknown.score >= 0);
+});
+test('multi-source collection dedupes across feeds and tolerates one dead source', async t => {
+  const root = await workspace(t);
+  const sources = [
+    {name:'Source A',type:'rss',feed_url:'https://a.example/feed/',allowed_hosts:['www.scholarshipregion.com']},
+    {name:'Source B',type:'rss',feed_url:'https://b.example/feed/',allowed_hosts:['www.scholarshipregion.com']},
+    {name:'Dead Source',type:'rss',feed_url:'https://dead.example/feed/',allowed_hosts:['dead.example']},
+  ];
+  const client = {async get(url) {
+    if (url === 'https://dead.example/feed/') throw new Error('HTTP 503');
+    return mock.get(url);
+  }};
+  const result = await collect({root,client,sources,now:new Date('2026-12-26T12:00:00Z')});
+  assert.equal(result.failed,false);
+  assert.equal(result.report.drafts.length,1);
+  assert.match(JSON.stringify(result.report.errors),/Dead Source/);
+  const draft = JSON.parse(await fs.readFile(path.join(root,'automation','drafts',result.report.drafts[0].id+'.json'),'utf8'));
+  assert.equal(draft.verification_status,'unverified');
+  assert.equal(draft.last_verified,null);
+  assert.equal(draft.official_url,official);
+  assert.ok('eligible_countries' in draft && 'africa_fit' in draft);
+});

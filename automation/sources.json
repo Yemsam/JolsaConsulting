@@ -1,0 +1,58 @@
+{
+  "$comment": "Discovery sources for scripts/collect-scholarships.mjs. type=rss sources are read automatically every Monday; one failing source is a warning, the run fails only if every RSS source fails. type=watchlist entries are official providers with no reliable RSS feed: check them manually (or ask Buddy) around their usual application windows and add verified listings by hand. Discovery sites are never treated as official sources; every draft must be verified against the provider's own page before publishing. Targeting is Africa-wide: any African country, not only Nigeria.",
+  "sources": [
+    {
+      "name": "Scholarship Region",
+      "type": "rss",
+      "feed_url": "https://www.scholarshipregion.com/feed/",
+      "allowed_hosts": ["www.scholarshipregion.com", "scholarshipregion.com"],
+      "enabled": true,
+      "verified": "existing source, in production since 2026-10"
+    },
+    {
+      "name": "Opportunities for Africans",
+      "type": "rss",
+      "feed_url": "https://www.opportunitiesforafricans.com/feed/",
+      "allowed_hosts": ["www.opportunitiesforafricans.com", "opportunitiesforafricans.com"],
+      "enabled": true,
+      "verified": "WordPress RSS confirmed in search index 2026-12-26; main feed not live-fetched from sandbox"
+    },
+    {
+      "name": "Opportunity Desk",
+      "type": "rss",
+      "feed_url": "https://opportunitydesk.org/feed/",
+      "allowed_hosts": ["opportunitydesk.org", "www.opportunitydesk.org"],
+      "enabled": true,
+      "verified": "feed URL confirmed working by RSS directory 2026-12-26"
+    },
+    {
+      "name": "AfterSchoolAfrica",
+      "type": "rss",
+      "feed_url": "https://www.afterschoolafrica.com/feed/",
+      "allowed_hosts": ["www.afterschoolafrica.com", "afterschoolafrica.com"],
+      "enabled": true,
+      "verified": "WordPress category RSS confirmed in search index 2026-12-26; main feed not live-fetched from sandbox"
+    },
+    {
+      "name": "Scholars4Dev",
+      "type": "rss",
+      "feed_url": "https://www.scholars4dev.com/feed/",
+      "allowed_hosts": ["www.scholars4dev.com", "scholars4dev.com"],
+      "enabled": true,
+      "require_category": false,
+      "verified": "listed in RSS directories 2026-12-26; feed may be sparse/empty, collector tolerates failure"
+    },
+    { "name": "Erasmus Mundus Joint Masters", "type": "watchlist", "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters", "note": "Official EU catalogue; most programmes open Oct-Jan. Eligible: international including all African countries." },
+    { "name": "DAAD (Germany)", "type": "watchlist", "url": "https://www.daad.de/en/studying-in-germany/scholarships/", "note": "Deadlines vary by programme and country of origin." },
+    { "name": "Chevening (UK)", "type": "watchlist", "url": "https://www.chevening.org/scholarships/", "note": "Annual round, usually opens August, closes October. Most African countries eligible." },
+    { "name": "Commonwealth Scholarships (UK)", "type": "watchlist", "url": "https://cscuk.fcdo.gov.uk/scholarships/", "note": "For Commonwealth countries, including many African countries; apply via nominating agency." },
+    { "name": "Swedish Institute Scholarships", "type": "watchlist", "url": "https://si.se/en/apply/scholarships/", "note": "Selected countries only, including several African countries; check the current country list." },
+    { "name": "MEXT (Japan)", "type": "watchlist", "url": "https://www.studyinjapan.go.jp/en/planning/scholarship/", "note": "Embassy-recommended route; deadlines set by each Japanese embassy in Africa." },
+    { "name": "Fulbright (USA)", "type": "watchlist", "url": "https://foreign.fulbrightonline.org/", "note": "Country-specific programmes; check the US embassy/Fulbright commission in each African country." },
+    { "name": "Australia Awards", "type": "watchlist", "url": "https://www.dfat.gov.au/people-to-people/australia-awards", "note": "Selected African countries; annual round usually Feb-Apr." },
+    { "name": "Manaaki New Zealand Scholarships", "type": "watchlist", "url": "https://www.nzscholarships.govt.nz/", "note": "Eligible-country list changes; confirm African eligibility each round." },
+    { "name": "VLIR-UOS (Belgium)", "type": "watchlist", "url": "https://www.vliruos.be/en/scholarships", "note": "Selected countries in Africa, Asia and Latin America." },
+    { "name": "Mastercard Foundation Scholars Program", "type": "watchlist", "url": "https://mastercardfdn.org/all/scholars/", "note": "Apply through partner universities; for young people from Africa." },
+    { "name": "Stipendium Hungaricum (Hungary)", "type": "watchlist", "url": "https://stipendiumhungaricum.hu/", "note": "Sending-partner countries only, including many African countries; national nomination deadlines differ." }
+  ]
+}

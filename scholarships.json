@@ -1,5 +1,5 @@
 {
-  "$comment": "Source of truth for the Scholarships hub. scripts/build_scholarships_index.py reads this to regenerate scholarships.html's card grid and sitemap.xml's scholarship-page entries — do not hand-edit scholarships.html's card list directly, edit this file instead and re-run the build script (or push, which triggers it automatically). New entries are added automatically by scripts/generate_scholarship_post.py, which only ever adds scholarships it can cite from an official source — human review happens via the GitHub PR it opens before anything is merged to main. Every entry here must have a matching scholarship-<slug>.html detail page.",
+  "$comment": "Source of truth for the Scholarships hub. scripts/build_scholarships_index.py reads this to regenerate scholarships.html's card grid and sitemap.xml's scholarship-page entries — do not hand-edit scholarships.html's card list directly, edit this file instead and re-run the build script (or push, which triggers it automatically). Targeting is Africa-wide: any African country, not only Nigeria. Every entry carries eligible_countries as a comma-separated string (e.g. \"Nigeria, Ghana, Kenya\") or a broad label (\"All African countries\", \"International (including Africa)\"), plus official_url, last_verified and verification_status. New entries come from reviewed automation drafts (automation/README.md); nothing is published without human review against the provider's official page. Every entry here must have a matching scholarship-<slug>.html detail page.",
   "scholarships": [
     {
       "slug": "stipendium-hungaricum-scholarship-2027",
@@ -10,6 +10,7 @@
         "PhD"
       ],
       "country": "Hungary",
+      "eligible_countries": "Algeria, Angola, Botswana, Burkina Faso, Burundi, Cabo Verde, Chad, DR Congo, Egypt, Equatorial Guinea, Eritrea, Ethiopia, Gambia, Guinea-Bissau, Kenya, Liberia, Libya, Madagascar, Mauritius, Morocco, Mozambique, Nigeria, Rwanda, Seychelles, Sierra Leone, Sudan, Tanzania, Tunisia, Uganda (African sending partners; confirm your country and its nomination deadline on the official list)",
       "funding_type": "Tuition + Stipend",
       "deadline": "2027-01-15",
       "date_posted": "2026-12-26",
@@ -22,7 +23,9 @@
       "sources_cited": [
         "https://stipendiumhungaricum.hu/news/apply-for-the-2027-2028-stipendium-hungaricum-scholarship-programme/",
         "https://education.gov.ng/stipendium-hungaricum-scholarship-2027-2028"
-      ]
+      ],
+      "last_verified": "2026-12-26",
+      "verification_status": "verified"
     },
     {
       "slug": "chevening-scholarship-2027",
@@ -31,6 +34,7 @@
         "Masters"
       ],
       "country": "United Kingdom",
+      "eligible_countries": "Algeria, Angola, Benin, Botswana, Burkina Faso, Burundi, Cabo Verde, Central African Republic, Chad, Comoros, Congo, Côte d’Ivoire, DR Congo, Djibouti, Egypt, Equatorial Guinea, Eritrea, Eswatini, Ethiopia, Gabon, Gambia, Ghana, Guinea, Guinea-Bissau, Kenya, Lesotho, Liberia, Libya, Madagascar, Malawi, Mali, Mauritania, Mauritius, Morocco, Mozambique, Namibia, Niger, Nigeria, Rwanda, São Tomé and Príncipe, Senegal, Seychelles, Sierra Leone, Somalia, South Africa, South Sudan, Sudan, Tanzania, Togo, Tunisia, Uganda, Zambia, Zimbabwe (Chevening-eligible African countries; confirm on chevening.org)",
       "funding_type": "Fully Funded",
       "deadline": "2026-10-06",
       "date_posted": "2026-08-27",
@@ -39,7 +43,9 @@
       "meta_description": "Chevening Scholarship 2027: fully funded UK master's degree for future leaders. Deadline 6 October 2026. Eligibility, benefits, and how to apply.",
       "official_url": "https://www.chevening.org/scholarships/application-timeline/",
       "funder": "UK Foreign, Commonwealth & Development Office",
-      "source": "manual"
+      "source": "manual",
+      "last_verified": null,
+      "verification_status": "needs-recheck"
     },
     {
       "slug": "gates-cambridge-scholarship-2027",
@@ -49,6 +55,7 @@
         "PhD"
       ],
       "country": "United Kingdom",
+      "eligible_countries": "All African countries (citizens of any country outside the UK)",
       "funding_type": "Fully Funded",
       "deadline": "2027-01-06",
       "date_posted": "2026-08-27",
@@ -57,7 +64,9 @@
       "meta_description": "Gates Cambridge Scholarship 2027/28: fully funded PhD and master's study at Cambridge for non-UK citizens. Main deadline passed; some courses close 6 January 2027.",
       "official_url": "https://www.gatescambridge.org/apply/timeline/",
       "funder": "Bill & Melinda Gates Foundation / University of Cambridge",
-      "source": "manual"
+      "source": "manual",
+      "last_verified": null,
+      "verification_status": "needs-recheck"
     },
     {
       "slug": "daad-scholarship-2027-germany-masters",
@@ -66,6 +75,7 @@
         "Masters"
       ],
       "country": "Germany",
+      "eligible_countries": "Developing and emerging countries, including Nigeria and other African countries (deadlines vary by country of origin)",
       "funding_type": "Fully Funded",
       "deadline": "2026-10-31",
       "date_posted": "2026-08-31",
@@ -78,7 +88,9 @@
       "sources_cited": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
         "https://www.daad.de/en/studying-in-germany/scholarships/daad-scholarships/"
-      ]
+      ],
+      "last_verified": null,
+      "verification_status": "needs-recheck"
     },
     {
       "title": "Dartmouth King Scholars Program 2027 (USA, Fully Funded Undergraduate)",
@@ -86,6 +98,7 @@
         "Undergraduate"
       ],
       "country": "United States",
+      "eligible_countries": "International (including all African countries) — low-income students from outside the USA",
       "funding_type": "Fully Funded",
       "deadline": "2027-01-01",
       "status": "closing",
@@ -100,7 +113,9 @@
       "sources_cited": [
         "https://students.dartmouth.edu/fgo/programs/king-scholars"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "verification_status": "verified"
     }
   ]
 }
