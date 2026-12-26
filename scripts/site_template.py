@@ -246,7 +246,15 @@ def render_scholarship_card(s):
          for key, value in s.items()}
     status_text, status_class = _status_label(s.get("status", "open"))
     level_attr = " ".join(s["level"])
-    return f"""          <article class="mini-card scholarship-card" data-level="{level_attr}" data-country="{s['country']}" data-deadline="{s['deadline']}" data-posted="{s['date_posted']}">
+    eligible = s.get("eligible_countries") or ""
+    # Full comma-separated list lives on the detail page; the card shows a
+    # shortened version so long country lists do not swamp the hub grid.
+    eligible_short = eligible if len(eligible) <= 110 else eligible[:107].rsplit(",", 1)[0] + ", …"
+    eligible_row = (
+        f'            <p class="deadline-row" title="Eligible countries: {eligible}">'
+        f'Eligible: <strong>{eligible_short}</strong></p>\n'
+    ) if eligible else ""
+    return f"""          <article class="mini-card scholarship-card" data-level="{level_attr}" data-country="{s['country']}" data-eligible="{eligible}" data-deadline="{s['deadline']}" data-posted="{s['date_posted']}">
             <div class="tag-row">
               <span class="tag {status_class}">{status_text}</span>
               <span class="tag">{s['funding_type']}</span>
@@ -256,7 +264,7 @@ def render_scholarship_card(s):
             <h2>{s['title']}</h2>
             <p>{s['summary']}</p>
             <p class="deadline-row">Deadline: <strong>{s['deadline']}</strong></p>
-            <a class="btn primary" href="scholarship-{s['slug']}.html">View details &amp; how to apply</a>
+{eligible_row}            <a class="btn primary" href="scholarship-{s['slug']}.html">View details &amp; how to apply</a>
           </article>"""
 
 
@@ -294,6 +302,20 @@ def render_scholarship_detail_page(s, body_html):
     og_image = f"{DOMAIN}/img/jolsa-consulting-banner.png"
     title_tag = f"{s['title']} | Jolsa Consulting"
     status_text, status_class = _status_label(s.get("status", "open"))
+    eligible_row = ""
+    if s.get("eligible_countries"):
+        eligible_row = f"""          <div>
+            <span class="label">Eligible Countries</span>
+            <span class="value">{s['eligible_countries']}</span>
+          </div>
+"""
+    verified_row = ""
+    if s.get("last_verified"):
+        verified_row = f"""          <div>
+            <span class="label">Last Verified</span>
+            <span class="value">{s['last_verified']}</span>
+          </div>
+"""
 
     return f"""<!doctype html>
 <html lang="en">
@@ -347,7 +369,7 @@ def render_scholarship_detail_page(s, body_html):
             <span class="label">Country / Host</span>
             <span class="value">{s['country']}</span>
           </div>
-          <div>
+{eligible_row}          <div>
             <span class="label">Funding</span>
             <span class="value">{s['funding_type']}</span>
           </div>
@@ -359,7 +381,7 @@ def render_scholarship_detail_page(s, body_html):
             <span class="label">Date Posted</span>
             <span class="value">{s['date_posted']}</span>
           </div>
-        </div>
+{verified_row}        </div>
         <article class="article">
 {body_html}
         </article>

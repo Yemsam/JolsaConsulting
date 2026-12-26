@@ -16,7 +16,7 @@ class PublishingTests(unittest.TestCase):
         self.draft = {"id": "example-award-2099", "reviewed": True,
                       "discovery_url": "https://www.scholarshipregion.com/example/", "checked_at": "2026-10-21",
                       "listing": {"title": 'Example "Award" & Funding', "level": ["Masters"], "country": "Germany",
-                                  "funding_type": "Partial Funding", "deadline": "2099-01-31", "status": "open",
+                                  "eligible_countries": "Nigeria, Ghana, Kenya", "funding_type": "Partial Funding", "deadline": "2099-01-31", "status": "open",
                                   "summary": "Study & research support.", "meta_description": 'An "award" for study.',
                                   "funder": "Example University", "official_url": "https://example.edu/award",
                                   "body_html": '<h2>How to apply</h2><p>Visit the <a href="https://example.edu/award">provider</a>.</p>'}}
@@ -32,6 +32,11 @@ class PublishingTests(unittest.TestCase):
             draft["listing"][key] = value
             with self.assertRaises(ValueError):
                 publisher.validate(draft, date(2026, 10, 21))
+
+    def test_missing_eligible_countries_rejected(self):
+        self.draft["listing"]["eligible_countries"] = ""
+        with self.assertRaisesRegex(ValueError, "eligible_countries"):
+            publisher.validate(self.draft, date(2026, 10, 21))
 
     def test_unsafe_body_rejected(self):
         for body in ['<script>alert(1)</script>', '<a href="javascript:alert(1)">Apply</a>', '<p onclick="alert(1)">Text</p>']:
@@ -63,6 +68,12 @@ class PublishingTests(unittest.TestCase):
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])
             self.assertEqual(schema["name"], self.draft["listing"]["title"])
             self.assertIn('scholarship-example-award-2099.html', (root / "sitemap.xml").read_text(encoding="utf-8"))
+            self.assertIn("Eligible Countries", page)
+            self.assertIn("Nigeria, Ghana, Kenya", page)
+            published = json.loads((root / "scholarships.json").read_text(encoding="utf-8"))["scholarships"][0]
+            self.assertEqual(published["eligible_countries"], "Nigeria, Ghana, Kenya")
+            self.assertEqual(published["verification_status"], "verified")
+            self.assertTrue(published["last_verified"])
 
 
 if __name__ == "__main__":

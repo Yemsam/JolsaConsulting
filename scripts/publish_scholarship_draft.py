@@ -28,7 +28,7 @@ def validate(draft, today):
     if draft.get("reviewed") is not True:
         raise ValueError("Review the official source and set reviewed to true first")
     entry = draft["listing"].copy()
-    for key in ("title", "country", "funding_type", "deadline", "status", "summary", "meta_description", "funder", "official_url", "body_html"):
+    for key in ("title", "country", "eligible_countries", "funding_type", "deadline", "status", "summary", "meta_description", "funder", "official_url", "body_html"):
         if not isinstance(entry.get(key), str) or not entry[key].strip():
             raise ValueError(f"Complete listing.{key} from the official source")
     if not isinstance(entry.get("level"), list) or not entry["level"] or any(level not in SCHOLARSHIP_LEVELS for level in entry["level"]):
@@ -59,8 +59,10 @@ def main():
     data = json.loads(data_path.read_text(encoding="utf-8"))
     if listing_path.exists() or any(s["slug"] == slug or s.get("official_url") == entry["official_url"] or s.get("discovery_url") == draft["discovery_url"] for s in data["scholarships"]):
         raise ValueError("This source or listing already exists; update it manually instead")
-    entry.update(slug=slug, date_posted=date.today().isoformat(), source="scholarshipregion-discovery",
-                 discovery_url=draft["discovery_url"], sources_cited=[entry["official_url"]], checked_at=draft["checked_at"])
+    entry.update(slug=slug, date_posted=date.today().isoformat(), source="multi-source-discovery",
+                 discovery_url=draft["discovery_url"], sources_cited=[entry["official_url"]], checked_at=draft["checked_at"],
+                 last_verified=draft.get("last_verified") or date.today().isoformat(),
+                 verification_status="verified")
     safe = {key: html.escape(value, quote=True) if isinstance(value, str) else [html.escape(v, quote=True) for v in value] if isinstance(value, list) else value for key, value in entry.items()}
     page = render_scholarship_detail_page(safe, body)
     schema = {"@context": "https://schema.org", "@type": "MonetaryGrant", "name": entry["title"],
