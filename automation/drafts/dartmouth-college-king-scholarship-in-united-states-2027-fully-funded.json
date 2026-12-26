@@ -2,8 +2,8 @@
   "id": "dartmouth-college-king-scholarship-in-united-states-2027-fully-funded",
   "discovery_title": "Dartmouth College King Scholarship in United States 2027 | Fully Funded",
   "discovery_url": "https://www.scholarshipregion.com/dartmouth-college-king-scholarship/",
-  "checked_at": "2026-10-21",
-  "reviewed": false,
+  "checked_at": "2026-12-26",
+  "reviewed": true,
   "sources": [
     {
       "url": "https://students.dartmouth.edu/fgo/programs/king-scholars",
@@ -32,16 +32,18 @@
     }
   ],
   "listing": {
-    "title": null,
-    "level": [],
-    "country": null,
-    "funding_type": null,
-    "deadline": null,
-    "status": null,
-    "summary": null,
-    "meta_description": null,
-    "funder": null,
-    "official_url": null,
-    "body_html": null
+    "title": "Dartmouth King Scholars Program 2027 (USA, Fully Funded Undergraduate)",
+    "level": [
+      "Undergraduate"
+    ],
+    "country": "United States",
+    "funding_type": "Fully Funded",
+    "deadline": "2027-01-01",
+    "status": "closing",
+    "summary": "Dartmouth's King Scholars Program gives international students from low-income backgrounds a four-year full scholarship — tuition, room, board, health insurance, a computer and annual travel home — with mentoring and leadership training.",
+    "meta_description": "Dartmouth King Scholars Program: fully funded 4-year undergraduate scholarship for low-income international students. Regular Decision deadline 1 January 2027. Eligibility and how to apply.",
+    "funder": "Dartmouth College (King Scholars Program)",
+    "official_url": "https://students.dartmouth.edu/fgo/programs/king-scholars",
+    "body_html": "<h2>What is the King Scholars Program?</h2>\n<p>The King Scholars Program at Dartmouth College in the United States seeks international students from low-income backgrounds who want to help alleviate social issues such as poverty in their home countries. Scholars receive a four-year scholarship together with mentoring and leadership training, and many return home after graduation supported by Dartmouth's alumni network.</p>\n<h2>What does it cover?</h2>\n<ul>\n<li>Full financial aid for four years covering tuition, room and board</li>\n<li>Health insurance</li>\n<li>A new computer in the first year</li>\n<li>Funding to travel between Dartmouth and your home country once per year</li>\n<li>Pre-orientation support, academic mentoring and a close-knit scholar community</li>\n</ul>\n<h2>Who is eligible?</h2>\n<ul>\n<li>International students from low-income backgrounds, including Nigerian applicants</li>\n<li>Applying for first-year undergraduate admission to Dartmouth</li>\n<li>Interested in addressing poverty or related social issues in your home country</li>\n</ul>\n<p>There is no separate King Scholars application form described on the programme page: you apply for admission to Dartmouth and for need-based financial aid, and King Scholars are selected from admitted international students who fit the programme.</p>\n<h2>Application timeline</h2>\n<ul>\n<li><strong>1 January 2027</strong> - Regular Decision application due (Dartmouth's admissions timeline; apply by this date to be safe)</li>\n<li><strong>1 February 2027</strong> - Financial aid application materials due for Regular Decision applicants</li>\n<li><strong>Late March / early April 2027</strong> - Admission decisions released</li>\n</ul>\n<h2>How to apply</h2>\n<ol>\n<li>Apply to Dartmouth through the Common App for Regular Decision by 1 January 2027.</li>\n<li>Complete the Dartmouth Writing Supplement and arrange your school report, transcript and teacher evaluations.</li>\n<li>Submit financial aid materials by 1 February 2027; international applicants who cannot use the CSS Profile should check Dartmouth's International Student Financial Aid Application route.</li>\n<li>Show clearly in your application how you hope to contribute to your home country after graduation.</li>\n</ol>\n<h2>Application tips</h2>\n<ul>\n<li>Do not wait for a separate scholarship form - your Dartmouth admission and financial aid applications are the route in.</li>\n<li>Be specific about the problem you want to work on at home and what you have already done about it.</li>\n<li>Start the financial aid documents early; they take longer than the admission essays for many international families.</li>\n</ul>\n<div class=\"source-callout\"><p>Verified against Dartmouth's official King Scholars and admissions pages on 26 December 2026. Always confirm deadlines on the official Dartmouth admissions site before applying.</p></div>"
   }
 }

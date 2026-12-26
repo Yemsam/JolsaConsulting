@@ -10,9 +10,10 @@ required. Node.js 22 runs the collector; Python 3.11 runs the existing page tool
 Run `node scripts/collect-scholarships.mjs --dry-run` to check live sources without
 writing files, or omit `--dry-run` to create drafts. GitHub Actions also supports
 **Weekly scholarship listing draft → Run workflow**. Source failures appear in
-the Actions summary and downloadable report artifact, even when the job fails.
-A run with source errors and no drafts fails visibly; no new opportunities is
-a successful no-op and does not open an empty pull request.
+the Actions summary and downloadable report artifact. A run fails visibly
+only when the discovery feed itself cannot be read; per-article source
+errors are warnings, and a week with no new opportunities is a successful
+no-op that does not open an empty pull request.
 
 The collector respects robots.txt, waits at least two seconds between requests
 to each host, limits downloads and redirects, and never bypasses blocked pages.

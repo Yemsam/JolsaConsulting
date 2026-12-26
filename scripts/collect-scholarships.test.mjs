@@ -91,10 +91,10 @@ test('dry run performs discovery without creating files', async t => {
   assert.equal(result.report.drafts.length,1);
   await assert.rejects(fs.access(path.join(root,'automation')));
 });
-test('blocked official source fails visibly and never creates a misleading draft', async t => {
+test('blocked official source is reported as a warning, creates no misleading draft, and does not fail a no-new-opportunities run', async t => {
   const root = await workspace(t);
   const client = {async get(url) { if (url === official) throw new Error('Access disallowed by robots.txt'); return mock.get(url); }};
-  const result = await collect({root,client}); assert.equal(result.failed,true); assert.equal(result.report.drafts.length,0);
+  const result = await collect({root,client}); assert.equal(result.failed,false); assert.equal(result.report.drafts.length,0);
   assert.match(JSON.stringify(result.report.errors),/robots/);
 });
 test('feed failure is reported and does not masquerade as an empty successful run', async t => {

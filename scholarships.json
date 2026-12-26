@@ -79,6 +79,28 @@
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
         "https://www.daad.de/en/studying-in-germany/scholarships/daad-scholarships/"
       ]
+    },
+    {
+      "title": "Dartmouth King Scholars Program 2027 (USA, Fully Funded Undergraduate)",
+      "level": [
+        "Undergraduate"
+      ],
+      "country": "United States",
+      "funding_type": "Fully Funded",
+      "deadline": "2027-01-01",
+      "status": "closing",
+      "summary": "Dartmouth's King Scholars Program gives international students from low-income backgrounds a four-year full scholarship — tuition, room, board, health insurance, a computer and annual travel home — with mentoring and leadership training.",
+      "meta_description": "Dartmouth King Scholars Program: fully funded 4-year undergraduate scholarship for low-income international students. Regular Decision deadline 1 January 2027. Eligibility and how to apply.",
+      "funder": "Dartmouth College (King Scholars Program)",
+      "official_url": "https://students.dartmouth.edu/fgo/programs/king-scholars",
+      "slug": "dartmouth-college-king-scholarship-in-united-states-2027-fully-funded",
+      "date_posted": "2026-12-26",
+      "source": "scholarshipregion-discovery",
+      "discovery_url": "https://www.scholarshipregion.com/dartmouth-college-king-scholarship/",
+      "sources_cited": [
+        "https://students.dartmouth.edu/fgo/programs/king-scholars"
+      ],
+      "checked_at": "2026-12-26"
     }
   ]
 }
