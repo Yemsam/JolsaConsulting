@@ -1,97 +1,132 @@
 {
-  "checked_at": "2026-10-21",
-  "discovery_source": "https://www.scholarshipregion.com",
-  "scanned": 6,
-  "drafts": [
+  "checked_at": "2026-12-28",
+  "discovery_sources": [
+    "Scholarship Region",
+    "Opportunities for Africans",
+    "Opportunity Desk",
+    "AfterSchoolAfrica",
+    "Scholars4Dev"
+  ],
+  "source_results": [
     {
-      "id": "2026-liberty-career-academy-scholarships-for-nigerians-200-000-award",
-      "title": "2026 Liberty Career Academy Scholarships for Nigerians | ₦200,000 Award",
-      "discovery_url": "https://www.scholarshipregion.com/liberty-career-academy-scholarship/"
+      "name": "Scholarship Region",
+      "feed_url": "https://www.scholarshipregion.com/feed/",
+      "error": "Cannot establish robots.txt permission (HTTP 202)"
     },
     {
-      "id": "germany-cgiar-science-and-impact-hub-scholarship-2027-fully-funded",
-      "title": "Germany CGIAR Science and Impact Hub Scholarship 2027 | Fully Funded",
-      "discovery_url": "https://www.scholarshipregion.com/germany-cgiar-science-and-impact-hub-scholarship/"
+      "name": "Opportunities for Africans",
+      "feed_url": "https://www.opportunitiesforafricans.com/feed/",
+      "items": 2
     },
     {
-      "id": "dartmouth-college-king-scholarship-in-united-states-2027-fully-funded",
-      "title": "Dartmouth College King Scholarship in United States 2027 | Fully Funded",
-      "discovery_url": "https://www.scholarshipregion.com/dartmouth-college-king-scholarship/"
+      "name": "Opportunity Desk",
+      "feed_url": "https://opportunitydesk.org/feed/",
+      "items": 4
+    },
+    {
+      "name": "AfterSchoolAfrica",
+      "feed_url": "https://www.afterschoolafrica.com/feed/",
+      "error": "Access disallowed by robots.txt"
+    },
+    {
+      "name": "Scholars4Dev",
+      "feed_url": "https://www.scholars4dev.com/feed/",
+      "items": 6
     }
   ],
-  "skipped": [],
+  "scanned": 9,
+  "drafts": [
+    {
+      "id": "the-public-health-emergency-preparedness-response-and-recovery-pheprr-fellowship-program-2027-for-public-healt",
+      "title": "The Public Health Emergency Preparedness, Response and Recovery (PHEPRR) Fellowship Program 2027 for public health professionals (Fully Funded)",
+      "discovery_url": "https://www.opportunitiesforafricans.com/the-public-health-emergency-preparedness-response-and-recovery-pheprr-fellowship-program-2027/",
+      "discovery_source": "Opportunities for Africans",
+      "africa_fit_score": 80,
+      "eligible_countries": "All African countries"
+    },
+    {
+      "id": "illinois-wesleyan-university-international-students-scholarships",
+      "title": "Illinois Wesleyan University International Students Scholarships",
+      "discovery_url": "https://www.scholars4dev.com/illinois-wesleyan-university-international-students-scholarships/",
+      "discovery_source": "Scholars4Dev",
+      "africa_fit_score": 72,
+      "eligible_countries": "All African countries"
+    }
+  ],
+  "skipped": [
+    {
+      "url": "https://www.scholars4dev.com/africa-scholarship-programme-at-wageningen-university/",
+      "reason": "No official application/source link found"
+    },
+    {
+      "url": "https://www.scholars4dev.com/new-scholarships-in-the-netherlands-korea-singapore-and-sweden/",
+      "reason": "No official application/source link found"
+    },
+    {
+      "url": "https://opportunitydesk.org/2026/12/25/physical-ai-fellowship-2027/",
+      "reason": "No official application/source link found"
+    },
+    {
+      "url": "https://opportunitydesk.org/2026/12/25/constellations-fellowship-spring-2027/",
+      "reason": "Below Africa-fit threshold (score -15): Eligible countries not stated; reviewer must confirm African eligibility; Small award amount; Deadline candidate 2027-01-03 is less than 14 days away; Study level identified"
+    },
+    {
+      "url": "https://www.scholars4dev.com/new-scholarships-in-belgium-japan-the-uk-and-the-usa/",
+      "reason": "Below Africa-fit threshold (score -20): Eligible countries not stated; reviewer must confirm African eligibility; Small award amount; No deadline candidate extracted; reviewer must confirm"
+    },
+    {
+      "url": "https://www.scholars4dev.com/new-scholarships-in-the-usa-denmark-taiwan-and-japan/",
+      "reason": "Below Africa-fit threshold (score -20): Eligible countries not stated; reviewer must confirm African eligibility; Small award amount; No deadline candidate extracted; reviewer must confirm"
+    }
+  ],
   "errors": [
     {
-      "url": "https://www.scholarshipregion.com/politecnico-di-milano-scholarships/",
+      "url": "https://www.scholarshipregion.com/feed/",
+      "reason": "Scholarship Region: Cannot establish robots.txt permission (HTTP 202)"
+    },
+    {
+      "url": "https://www.afterschoolafrica.com/feed/",
+      "reason": "AfterSchoolAfrica: Access disallowed by robots.txt"
+    },
+    {
+      "url": "https://www.opportunitiesforafricans.com/the-british-council-study-uk-great-scholarships-2027-2028/",
       "reason": "No readable scholarship source; requires manual research",
       "sources": [
         {
-          "url": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf",
-          "label": "Apply Now",
+          "url": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships",
+          "label": "Visit the Official Webpage of the British Council Study UK GREAT Scholarships",
           "score": 10,
-          "via": "https://scholarsregion.com/scholarship/politecnico-di-milano-cy9mjb",
-          "error": "Unsupported page type (PDFs need manual review)"
-        },
-        {
-          "url": "https://www.polimi.it/en/international-prospective-students/laurea-magistrale-programmes-equivalent-to-master-of-science/scholarships/merit-based-scholarships/",
-          "label": "Provider information page",
-          "score": 15,
-          "via": "https://scholarsregion.com/scholarship/politecnico-di-milano-cy9mjb",
-          "error": "HTTP 404"
-        },
-        {
-          "url": "https://www.dottorato.polimi.it/en/prospective-phd-candidates/scholarships",
-          "label": "Provider information page",
-          "score": 15,
-          "via": "https://scholarsregion.com/scholarship/politecnico-di-milano-cy9mjb",
           "error": "Cannot establish robots.txt permission (HTTP 403)"
         }
       ]
     },
     {
-      "url": "https://www.scholarshipregion.com/european-masters-in-mechatronics-engineering-scholarship/",
+      "url": "https://opportunitydesk.org/2026/12/25/elevate-africa-fellowship-2027/",
+      "reason": "HTTP 403"
+    },
+    {
+      "url": "https://opportunitydesk.org/2026/12/28/pheprr-fellowship-program-2027/",
       "reason": "No readable scholarship source; requires manual research",
       "sources": [
         {
-          "url": "https://www.eu4m.eu/students/scholarships/erasmus-mundus",
-          "label": "Apply Now",
+          "url": "https://forms.gle/V8EAfwdkCzE49kkX8",
+          "label": "Click here to apply",
           "score": 10,
-          "via": "https://scholarsregion.com/scholarship/european-masters-in-y21i8x",
-          "error": "fetch failed"
-        },
-        {
-          "url": "https://www.eu4m.eu/c/document_library/get_file?uuid=f35c47d6-e562-4d9a-96c5-7c92105c94cd&groupId=3207502",
-          "label": "Provider information page",
-          "score": 15,
-          "via": "https://scholarsregion.com/scholarship/european-masters-in-y21i8x",
-          "error": "fetch failed"
+          "error": "Cannot establish robots.txt permission (HTTP 400)"
         }
       ]
     },
     {
-      "url": "https://www.scholarshipregion.com/swedish-institute-women-in-stem-scholarship/",
+      "url": "https://www.scholars4dev.com/asean-undergraduate-scholarships-national-university-of-singapore/",
       "reason": "No readable scholarship source; requires manual research",
       "sources": [
         {
-          "url": "https://si.se/en/apply/scholarships/pioneeringwomeninstem/",
-          "label": "Apply Now",
-          "score": 10,
-          "via": "https://scholarsregion.com/scholarship/swedish-institute-pioneering-s2s873",
-          "error": "Cannot establish robots.txt permission (HTTP 403)"
-        },
-        {
-          "url": "https://si.se/en/how-we-work/build-relations-and-networks/si-network-for-global-professionals/",
-          "label": "Provider information page",
-          "score": 15,
-          "via": "https://scholarsregion.com/scholarship/swedish-institute-pioneering-s2s873",
-          "error": "Cannot establish robots.txt permission (HTTP 403)"
-        },
-        {
-          "url": "https://si.se/en/si-alumni-network/",
-          "label": "Provider information page",
-          "score": 15,
-          "via": "https://scholarsregion.com/scholarship/swedish-institute-pioneering-s2s873",
-          "error": "Cannot establish robots.txt permission (HTTP 403)"
+          "url": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students/asean-undergraduate-scholarship",
+          "label": "https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students/asean-undergraduate-scholarship",
+          "score": 3,
+          "page_title": "",
+          "date_candidates": [],
+          "mentions_scholarship": false
         }
       ]
     }

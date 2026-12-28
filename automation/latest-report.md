@@ -1,31 +1,34 @@
-# Weekly scholarship collection — 2026-10-21
+# Weekly scholarship collection — 2026-12-28
 
-Discovery source: Scholarship Region only. No paid AI service used.
+Discovery sources: Scholarship Region, Opportunities for Africans, Opportunity Desk, AfterSchoolAfrica, Scholars4Dev (automation/sources.json). No paid AI service used. Targeting: Africa-wide.
+Source results: Scholarship Region: FAILED (Cannot establish robots.txt permission (HTTP 202)); Opportunities for Africans: 2 items; Opportunity Desk: 4 items; AfterSchoolAfrica: FAILED (Access disallowed by robots.txt); Scholars4Dev: 6 items.
 
-Articles checked: 6. New review drafts: 3. Errors: 3.
+Articles checked: 9. New review drafts: 2. Errors/warnings: 6.
 
-## Drafts
+## Drafts (best Africa fit first)
 
-- [2026 Liberty Career Academy Scholarships for Nigerians | ₦200,000 Award](drafts/2026-liberty-career-academy-scholarships-for-nigerians-200-000-award.md)
-- [Germany CGIAR Science and Impact Hub Scholarship 2027 | Fully Funded](drafts/germany-cgiar-science-and-impact-hub-scholarship-2027-fully-funded.md)
-- [Dartmouth College King Scholarship in United States 2027 | Fully Funded](drafts/dartmouth-college-king-scholarship-in-united-states-2027-fully-funded.md)
+- [The Public Health Emergency Preparedness, Response and Recovery (PHEPRR) Fellowship Program 2027 for public health professionals (Fully Funded)](drafts/the-public-health-emergency-preparedness-response-and-recovery-pheprr-fellowship-program-2027-for-public-healt.md) — score 80, eligible: All African countries, via Opportunities for Africans
+- [Illinois Wesleyan University International Students Scholarships](drafts/illinois-wesleyan-university-international-students-scholarships.md) — score 72, eligible: All African countries, via Scholars4Dev
 
 ## Skipped
 
-None.
+- https://www.scholars4dev.com/africa-scholarship-programme-at-wageningen-university/: No official application/source link found
+- https://www.scholars4dev.com/new-scholarships-in-the-netherlands-korea-singapore-and-sweden/: No official application/source link found
+- https://opportunitydesk.org/2026/12/25/physical-ai-fellowship-2027/: No official application/source link found
+- https://opportunitydesk.org/2026/12/25/constellations-fellowship-spring-2027/: Below Africa-fit threshold (score -15): Eligible countries not stated; reviewer must confirm African eligibility; Small award amount; Deadline candidate 2027-01-03 is less than 14 days away; Study level identified
+- https://www.scholars4dev.com/new-scholarships-in-belgium-japan-the-uk-and-the-usa/: Below Africa-fit threshold (score -20): Eligible countries not stated; reviewer must confirm African eligibility; Small award amount; No deadline candidate extracted; reviewer must confirm
+- https://www.scholars4dev.com/new-scholarships-in-the-usa-denmark-taiwan-and-japan/: Below Africa-fit threshold (score -20): Eligible countries not stated; reviewer must confirm African eligibility; Small award amount; No deadline candidate extracted; reviewer must confirm
 
-## Source failures
+## Source failures / warnings
 
-- https://www.scholarshipregion.com/politecnico-di-milano-scholarships/: No readable scholarship source; requires manual research
-  - https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf: Unsupported page type (PDFs need manual review)
-  - https://www.polimi.it/en/international-prospective-students/laurea-magistrale-programmes-equivalent-to-master-of-science/scholarships/merit-based-scholarships/: HTTP 404
-  - https://www.dottorato.polimi.it/en/prospective-phd-candidates/scholarships: Cannot establish robots.txt permission (HTTP 403)
-- https://www.scholarshipregion.com/european-masters-in-mechatronics-engineering-scholarship/: No readable scholarship source; requires manual research
-  - https://www.eu4m.eu/students/scholarships/erasmus-mundus: fetch failed
-  - https://www.eu4m.eu/c/document_library/get_file?uuid=f35c47d6-e562-4d9a-96c5-7c92105c94cd&groupId=3207502: fetch failed
-- https://www.scholarshipregion.com/swedish-institute-women-in-stem-scholarship/: No readable scholarship source; requires manual research
-  - https://si.se/en/apply/scholarships/pioneeringwomeninstem/: Cannot establish robots.txt permission (HTTP 403)
-  - https://si.se/en/how-we-work/build-relations-and-networks/si-network-for-global-professionals/: Cannot establish robots.txt permission (HTTP 403)
-  - https://si.se/en/si-alumni-network/: Cannot establish robots.txt permission (HTTP 403)
+- https://www.scholarshipregion.com/feed/: Scholarship Region: Cannot establish robots.txt permission (HTTP 202)
+- https://www.afterschoolafrica.com/feed/: AfterSchoolAfrica: Access disallowed by robots.txt
+- https://www.opportunitiesforafricans.com/the-british-council-study-uk-great-scholarships-2027-2028/: No readable scholarship source; requires manual research
+  - https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships: Cannot establish robots.txt permission (HTTP 403)
+- https://opportunitydesk.org/2026/12/25/elevate-africa-fellowship-2027/: HTTP 403
+- https://opportunitydesk.org/2026/12/28/pheprr-fellowship-program-2027/: No readable scholarship source; requires manual research
+  - https://forms.gle/V8EAfwdkCzE49kkX8: Cannot establish robots.txt permission (HTTP 400)
+- https://www.scholars4dev.com/asean-undergraduate-scholarships-national-university-of-singapore/: No readable scholarship source; requires manual research
+  - https://nus.edu.sg/oam/scholarships/scholarships-for-freshmen-international-students/asean-undergraduate-scholarship: No scholarship information identified
 
 Drafts require review and promotion before they appear on the scholarship hub.
