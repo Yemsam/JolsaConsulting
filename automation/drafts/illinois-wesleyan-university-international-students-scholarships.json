@@ -1,0 +1,46 @@
+{
+  "id": "illinois-wesleyan-university-international-students-scholarships",
+  "discovery_title": "Illinois Wesleyan University International Students Scholarships",
+  "discovery_url": "https://www.scholars4dev.com/illinois-wesleyan-university-international-students-scholarships/",
+  "discovery_source": "Scholars4Dev",
+  "checked_at": "2026-12-28",
+  "reviewed": false,
+  "eligible_countries": "All African countries",
+  "deadline_candidate": "2027-03-15",
+  "africa_fit": {
+    "score": 72,
+    "reasons": [
+      "African eligibility stated: All African countries",
+      "Tuition covered",
+      "Deadline candidate 2027-03-15 (77 days away)",
+      "Study level identified"
+    ]
+  },
+  "official_url": "https://www.iwu.edu/international/scholarships.html",
+  "last_verified": null,
+  "verification_status": "unverified",
+  "sources": [
+    {
+      "url": "https://www.iwu.edu/international/scholarships.html",
+      "label": "https://www.iwu.edu/international/scholarships.html",
+      "score": 3,
+      "page_title": "Scholarships & Financial Aid for International Students",
+      "date_candidates": [],
+      "mentions_scholarship": true
+    }
+  ],
+  "listing": {
+    "title": null,
+    "level": [],
+    "country": null,
+    "eligible_countries": "All African countries",
+    "funding_type": null,
+    "deadline": null,
+    "status": null,
+    "summary": null,
+    "meta_description": null,
+    "funder": null,
+    "official_url": "https://www.iwu.edu/international/scholarships.html",
+    "body_html": null
+  }
+}
